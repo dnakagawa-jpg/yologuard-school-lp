@@ -515,6 +515,90 @@
   .honesty p.main .accent{color:var(--accent);}
   .honesty p.note{margin-top:24px;font-size:13px;color:var(--sub);line-height:2;}
 
+  /* plan banner（料金・大バナー） */
+  .plan-banner{
+    margin:56px auto 0;
+    max-width:420px;
+    border:1px solid rgba(91,200,245,0.45);
+    background:linear-gradient(180deg, rgba(91,200,245,0.1), rgba(91,200,245,0.02));
+    border-radius:16px;
+    padding:clamp(24px,4vw,32px) clamp(20px,4vw,28px);
+    text-align:center;
+    position:relative;overflow:hidden;
+  }
+  .plan-banner-label{
+    font-size:11px;letter-spacing:0.2em;color:var(--sub);
+    margin-bottom:14px;display:block;
+  }
+  .plan-banner .price{
+    font-size:clamp(28px,5vw,40px);
+    font-weight:800;color:var(--accent);
+    line-height:1.1;letter-spacing:0.01em;
+    font-variant-numeric:tabular-nums;
+  }
+  .plan-banner .price small{font-size:0.34em;font-weight:700;margin-left:5px;color:var(--text);}
+  .plan-banner .price-sub{margin-top:8px;font-size:11px;color:var(--sub);}
+  .plan-facts{
+    display:flex;flex-wrap:wrap;justify-content:center;gap:8px;
+    margin:22px 0 4px;
+  }
+  .plan-facts span{
+    font-size:11px;color:var(--text);
+    border:1px solid var(--line);border-radius:999px;
+    padding:6px 14px;background:rgba(255,255,255,0.02);
+  }
+  .plan-banner .note{margin-top:20px;font-size:11px;color:var(--sub);line-height:1.9;}
+  .plan-banner .cta-btn{padding:14px 28px;font-size:14px;}
+
+  /* tokushoho（特定商取引法に基づく表記・アコーディオン） */
+  .toku-accordion{
+    margin-top:48px;
+    border:1px solid var(--line);border-radius:16px;
+    background:var(--card);overflow:hidden;
+  }
+  .toku-toggle{
+    width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;
+    background:none;border:none;color:var(--text);font-family:inherit;
+    font-size:15px;font-weight:700;padding:22px 26px;cursor:pointer;text-align:left;
+    transition:color .3s;
+  }
+  .toku-toggle:hover{color:var(--accent);}
+  .toku-toggle-icon{
+    flex-shrink:0;width:22px;height:22px;position:relative;
+  }
+  .toku-toggle-icon::before,.toku-toggle-icon::after{
+    content:"";position:absolute;top:50%;left:50%;
+    background:var(--accent);transform:translate(-50%,-50%);
+    transition:transform .3s;
+  }
+  .toku-toggle-icon::before{width:14px;height:2px;}
+  .toku-toggle-icon::after{width:2px;height:14px;}
+  .toku-accordion.open .toku-toggle-icon::after{transform:translate(-50%,-50%) rotate(90deg) scaleY(0);}
+  .toku-body{max-height:0;overflow:hidden;transition:max-height .5s ease;}
+  .toku-accordion.open .toku-body{max-height:8000px;}
+  .toku-body-inner{padding:0 26px 26px;}
+
+  .tokushoho-table{
+    width:100%;border-collapse:collapse;margin-top:0;
+    background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;
+  }
+  .tokushoho-table th,.tokushoho-table td{
+    text-align:left;vertical-align:top;
+    padding:18px 20px;border-bottom:1px solid var(--line);
+    font-size:13px;line-height:1.9;
+  }
+  .tokushoho-table tr:last-child th,.tokushoho-table tr:last-child td{border-bottom:none;}
+  .tokushoho-table th{
+    width:180px;white-space:nowrap;color:var(--accent);font-weight:700;
+    background:rgba(91,200,245,0.05);
+  }
+  .tokushoho-table td{color:var(--sub);}
+  @media (max-width:640px){
+    .tokushoho-table, .tokushoho-table tbody, .tokushoho-table tr, .tokushoho-table th, .tokushoho-table td{display:block;width:auto;}
+    .tokushoho-table th{white-space:normal;border-bottom:none;padding-bottom:4px;}
+    .tokushoho-table td{padding-top:4px;}
+  }
+
   /* trust */
   .trust-wrap{
     display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:56px;
@@ -635,6 +719,8 @@
         <a href="#why">なぜ経理か</a>
         <a href="#usp">手放れの型</a>
         <a href="#curriculum">学びの設計</a>
+        <a href="#service">サービス内容</a>
+        <a href="#plan">料金</a>
         <a href="#faq">FAQ</a>
       </div>
       <div class="ripple-count" title="あなたが起こした波紋の数">波紋<b id="rippleCount">0000</b></div>
@@ -834,6 +920,64 @@
 
 <hr class="divider">
 
+<!-- ===== Service（サービス内容） ===== -->
+<section id="service">
+  <div class="container">
+    <div class="section-label reveal"><span>service</span></div>
+    <h2 class="reveal">ヨロガードスクールが<br>提供するもの。</h2>
+    <p class="lead reveal d1">動画講義だけで終わらせません。学び・実践・現場接続をワンセットで提供します。</p>
+    <div class="grid grid-2 reveal" style="margin-top:56px;">
+      <div class="card">
+        <span class="card-num">01</span>
+        <h3>動画講義</h3>
+        <p>経理・財務・AI活用のロードマップを体系化した、未経験から半年で学べるオンライン動画講座です。</p>
+      </div>
+      <div class="card">
+        <span class="card-num">02</span>
+        <h3>演習・ケーススタディ</h3>
+        <p>業種パビリオン・社長AIロールプレイ・実案件OJTなど、実務に接続する演習群です。具体的な流れは下記「学びの設計」をご覧ください。</p>
+      </div>
+      <div class="card">
+        <span class="card-num">03</span>
+        <h3>オンラインコミュニティ／質問対応</h3>
+        <p>受講生同士で高め合えるオンラインコミュニティと、つまずいたときにすぐ相談できる質問対応（チャットサポート）です。いずれも受講契約期間内（受講開始日から6か月間）のご利用となります。期間終了後も続けたい場合は、任意で卒業後コミュニティにご登録いただけます（下記参照）。</p>
+      </div>
+      <div class="card">
+        <span class="card-num">04</span>
+        <h3>AIツール活用指導</h3>
+        <p>経理業務をAIで効率化するための、実務に即したAIツール活用指導を行います。</p>
+      </div>
+    </div>
+    <p class="lead reveal d1" style="margin-top:32px;font-size:13px;">※受講期間（6か月）満了後は、希望者のみ任意で月額50,000円（税込）の卒業後コミュニティをご利用いただけます（自動更新・いつでも解約可）。詳細は<a href="#tokushoho" style="color:var(--accent);text-decoration:underline;">特定商取引法に基づく表記</a>をご確認ください。</p>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ===== Plan（料金・大バナー） ===== -->
+<section id="plan">
+  <div class="container">
+    <div class="section-label reveal"><span>plan</span></div>
+    <h2 class="reveal">料金</h2>
+    <div class="plan-banner reveal">
+      <span class="plan-banner-label">YOLOGUARD SCHOOL — 6ヶ月プログラム</span>
+      <div class="price">770,000<small>円（税込）</small></div>
+      <p class="price-sub">税抜700,000円＋消費税70,000円</p>
+      <div class="plan-facts">
+        <span>受講期間：6ヶ月</span>
+        <span>分割払い：最大6回</span>
+        <span>お申込み：無料個別相談会から</span>
+      </div>
+      <div style="margin-top:36px;">
+        <a href="#cta" class="cta-btn magnetic">無料相談会に参加する（LINE登録）</a>
+      </div>
+      <p class="note">契約条件・クーリングオフ・中途解約等の詳細は<a href="#tokushoho" style="color:var(--accent);text-decoration:underline;">特定商取引法に基づく表記</a>をご確認ください。</p>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
 <!-- ===== Trust ===== -->
 <section id="trust">
   <div class="container">
@@ -880,7 +1024,7 @@
       </div>
       <div class="faq-item">
         <button class="faq-q" type="button" aria-expanded="false">受講料はいくらですか？</button>
-        <div class="faq-a"><div class="faq-a-inner">本講座は有料です。受講料やコースの詳細は、参加費無料の「個別相談会」の中で個別にご案内しています（相談のみのご参加も可能です）。</div></div>
+        <div class="faq-a"><div class="faq-a-inner">受講料は770,000円（税込）です（6ヶ月プログラム、分割払い最大6回まで対応）。詳しいプランや条件は、参加費無料の「個別相談会」の中で個別にご案内しています（相談のみのご参加も可能です）。チャットでの質問対応サポートは受講契約期間内（受講開始日から6か月間）のご利用に限ります。詳細は<a href="#tokushoho" style="color:var(--accent);text-decoration:underline;">特定商取引法に基づく表記</a>をご確認ください。</div></div>
       </div>
     </div>
   </div>
@@ -898,12 +1042,75 @@
   </div>
 </section>
 
+<hr class="divider">
+
+<!-- ===== 特定商取引法に基づく表記 ===== -->
+<section id="tokushoho">
+  <div class="container">
+    <div class="section-label reveal"><span>legal</span></div>
+    <h2 class="reveal">特定商取引法に基づく表記</h2>
+    <p class="lead reveal d1">ヨロガードスクール（オンライン経理スクール）</p>
+    <div class="toku-accordion reveal" id="tokuAccordion">
+      <button class="toku-toggle" type="button" aria-expanded="false">
+        <span>特定商取引法に基づく表記を開く</span>
+        <span class="toku-toggle-icon" aria-hidden="true"></span>
+      </button>
+      <div class="toku-body">
+        <div class="toku-body-inner">
+    <table class="tokushoho-table">
+      <tbody>
+        <tr><th>販売事業者</th><td>株式会社YOLO's</td></tr>
+        <tr><th>運営統括責任者</th><td>代表取締役 高木 武治</td></tr>
+        <tr><th>所在地</th><td>〒152-0035 東京都目黒区自由が丘2丁目16番12号 RJ3</td></tr>
+        <tr><th>電話番号</th><td>080-9502-4957<br>受付時間：平日10:00〜18:00（土日祝・年末年始を除く）</td></tr>
+        <tr><th>メールアドレス</th><td>info@yolo-s.co.jp</td></tr>
+        <tr><th>ホームページURL</th><td>https://www.yolo-s.co.jp/（サービスサイトは現在構築中のため、開設後に別途ご案内します）</td></tr>
+        <tr><th>取引区分</th><td>本サービスは、特定商取引法上の通信販売または電話勧誘販売のいずれかに該当します。いずれの場合も、当社は下記のとおり契約書面の受領日から8日間のクーリング・オフ期間を設けています。</td></tr>
+        <tr><th>役務の種類</th><td>オンラインによる6か月間の経理・財務・AI活用等に関する教育サービス（動画コンテンツの配信・オンラインコミュニティの利用・質問対応・演習／ケーススタディ・AIツール活用指導）</td></tr>
+        <tr><th>役務の提供時期</th><td>お申込みおよび受講料（分割払いは初回分）のご決済確認後、当社が別途お知らせする受講開始日より6か月間</td></tr>
+        <tr><th>お申込み方法</th><td>無料個別相談（オンライン面談）にてサービス内容をご説明し、受講プランをご提案します。ご了承いただいた後、当社所定の受講契約書をご確認・ご記入いただき、電磁的方法（電子契約サービス）により受講契約書を締結・交付することで契約が成立します。契約成立後、当社は、契約内容を記載した契約書面（受講契約書）を交付します。</td></tr>
+        <tr><th>販売価格（受講料）</th><td>総額 770,000円（税込）（税抜700,000円＋消費税70,000円）</td></tr>
+        <tr><th>受講料以外に必要な費用</th><td>通信費、パソコン・タブレット等の機器費用、インターネット接続環境の費用は受講者のご負担となります。クレジットカードの分割払いをご利用の場合の分割手数料は、各カード会社の定めによります。</td></tr>
+        <tr><th>支払方法</th><td>クレジットカード決済（一括払い・分割払い）。決済代行会社：Stripe・ROBOT PAYMENT（サブスクペイ）。分割払いをご利用の場合の分割回数は最大６回まで。分割回数・各回の支払額は、お申込み時にご案内します。</td></tr>
+        <tr><th>支払時期</th><td>一括払い：お申込み時（前払い）<br>分割払い：お申込み時に初回分、以降は各カード会社所定の期日（２分割・４分割・６分割）</td></tr>
+        <tr><th>クーリング・オフ</th><td>受講者は、契約書面（受講契約書）を受領した日（当社が郵送する場合は当該書面が到達した日、電磁的方法により提供する場合は受講者の使用する電子計算機のファイルに記録された日）から起算して8日間、書面または電磁的方法により、お申込みの撤回または契約の解除（クーリング・オフ）を行うことができます。この場合、当社は、お支払い済みの受講料の全額を、通知を受けた日から30日以内に、原則として決済に用いたクレジットカードへの返金処理により返金し、損害賠償・違約金は請求しません。当社がクーリング・オフに関する事項につき事実と異なることを告げ、または威迫により困惑させてクーリング・オフを妨げたときは、上記期間経過後もクーリング・オフを行うことができます。</td></tr>
+        <tr><th>中途解約について</th><td>クーリング・オフ期間経過後も、受講期間中はいつでも中途解約できます。<br>・役務提供開始日前の解約：解約手数料は金11,000円を上限とします。<br>・役務提供開始日後の解約：お支払い済みの受講料から、(1)提供済みの役務の対価（受講料総額770,000円に受講開始日から解約の効力発生日までの経過日数を乗じ、受講期間の総日数で除して得た額。1円未満切捨て）、および(2)解約手数料（金20,000円を上限）を差し引いた残額を返金します。返金方法：決済に用いたクレジットカードへの返金処理（困難な場合は当社指定の方法）。返金時期：解約の効力発生日から30日以内。詳細は受講契約書をご確認ください。</td></tr>
+        <tr><th>申込後・受講開始前のキャンセル</th><td>クーリング・オフ期間内のお申し出はクーリング・オフによります。期間経過後・受講開始前のキャンセルは、中途解約の定めに準じて精算します。</td></tr>
+        <tr><th>お申込みの取消（当社都合）</th><td>本人確認不能その他やむを得ない事由により当社がお申込みをお受けできない場合、受領済みの受講料は全額返金します。</td></tr>
+        <tr><th>返品について</th><td>本サービスは役務の提供であり、サービスの性質上、提供後の返品はお受けできません（上記クーリング・オフおよび中途解約の定めによります）。</td></tr>
+        <tr><th>動作環境</th><td>
+          【推奨環境（PC）】<br>
+          ・対応OS：Windows 10／11、macOS 12以降<br>
+          ・対応ブラウザ：Google Chrome（最新版）、Safari（最新版）、Microsoft Edge（最新版）<br>
+          ・必須設定：JavaScript及びCookieを有効にしていること<br>
+          ・通信環境：安定したブロードバンド回線（動画視聴のため下り5Mbps以上を推奨）<br>
+          ・画面解像度：1280×720以上を推奨<br>
+          ・音声出力：スピーカーまたはヘッドホン等、音声を再生できる環境<br>
+          【スマートフォン・タブレット】<br>
+          ・対応OS：iOS／iPadOS／Android（各最新版を推奨）　対応ブラウザ：Safari・Google Chrome等の最新版<br>
+          ※電子契約（電子契約サービス）およびクレジットカード決済のリンクが利用でき、当社からのメールを受信できる環境。
+        </td></tr>
+        <tr><th>チャット質問対応について</th><td>質問対応（チャットサポート）のご利用は、受講契約期間内（受講開始日から6か月間）に限ります。期間満了後は、任意で卒業後コミュニティ（下記）にご登録いただくことでご利用を継続いただけます。</td></tr>
+        <tr><th>卒業後コミュニティ（任意・継続課金）</th><td>受講期間満了後、希望者は月額50,000円（税込）で利用できます。契約期間は1か月ごとの自動更新（期間の定めなし）になります。解約は、マイページ又はメール（info@yolo-s.co.jp）にて次回更新日の前日までにお申し出ください。解約の効力は当月の利用期間満了をもって生じ、翌期以降は更新・課金されません（当月分の日割り返金はありません）。</td></tr>
+        <tr><th>お問い合わせ窓口</th><td>株式会社YOLO's カスタマーサポート／メール：info@yolo-s.co.jp／電話：080-9502-4957／受付時間：平日10:00〜18:00（土日祝・年末年始を除く）</td></tr>
+        <tr><th>役務提供・成果に関する注意</th><td>本サービスは、知識・スキルを習得する機会および環境を提供するものであり、特定の資格取得、就職・転職・案件獲得、特定の収入・報酬その他の成果を保証するものではありません。</td></tr>
+      </tbody>
+    </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ===== Footer ===== -->
 <footer>
   <div class="footer-inner">
     <div class="logo">
       <span class="logo-en">YOLOGUARD SCHOOL</span>
       <span class="logo-ja">運営：株式会社YOLO's</span>
+    </div>
+    <div class="footer-links">
+      <a href="#tokushoho">特定商取引法に基づく表記</a>
     </div>
     <p class="footer-copy">© 2026 YOLO's Inc.</p>
   </div>
@@ -1463,6 +1670,31 @@
       a.style.maxHeight = isOpen ? a.scrollHeight + "px" : "0px";
     });
   });
+
+  /* ---------- Tokushoho accordion ---------- */
+  var tokuAcc = document.getElementById("tokuAccordion");
+  if(tokuAcc){
+    var tokuBtn = tokuAcc.querySelector(".toku-toggle");
+    var tokuLabel = tokuBtn.querySelector("span");
+    var tokuOpen = function(){
+      tokuAcc.classList.add("open");
+      tokuBtn.setAttribute("aria-expanded", "true");
+      tokuLabel.textContent = "特定商取引法に基づく表記を閉じる";
+    };
+    var tokuClose = function(){
+      tokuAcc.classList.remove("open");
+      tokuBtn.setAttribute("aria-expanded", "false");
+      tokuLabel.textContent = "特定商取引法に基づく表記を開く";
+    };
+    tokuBtn.addEventListener("click", function(){
+      tokuAcc.classList.contains("open") ? tokuClose() : tokuOpen();
+    });
+    var checkHash = function(){
+      if(location.hash === "#tokushoho") tokuOpen();
+    };
+    window.addEventListener("hashchange", checkHash);
+    checkHash();
+  }
 })();
 </script>
 </body>
