@@ -538,6 +538,18 @@
   }
   .plan-banner .price small{font-size:0.34em;font-weight:700;margin-left:5px;color:var(--text);}
   .plan-banner .price-sub{margin-top:8px;font-size:11px;color:var(--sub);}
+  .price-breakdown{
+    list-style:none;margin:20px 0 0;padding:16px 14px;
+    border:1px solid var(--line);border-radius:12px;
+    background:rgba(255,255,255,0.02);
+    display:flex;flex-direction:column;gap:10px;
+  }
+  .price-breakdown li{display:flex;flex-direction:column;gap:2px;}
+  .price-breakdown .pb-label{font-size:11px;letter-spacing:0.08em;color:var(--sub);}
+  .price-breakdown .pb-val{font-size:20px;font-weight:800;color:var(--text);font-variant-numeric:tabular-nums;line-height:1.2;}
+  .price-breakdown .pb-val small{font-size:0.6em;font-weight:700;margin-left:3px;}
+  .price-breakdown .pb-sub{font-size:10px;color:var(--sub);}
+  .price-breakdown .pb-plus{align-items:center;font-size:14px;color:var(--sub);}
   .plan-facts{
     display:flex;flex-wrap:wrap;justify-content:center;gap:8px;
     margin:22px 0 4px;
@@ -915,7 +927,7 @@
       <div class="card">
         <span class="card-num">05</span>
         <h3>チャット相談</h3>
-        <p>疑問をその日のうちに解消できる質問対応です。ご利用は受講契約期間内（受講開始日から6か月間）に限ります。</p>
+        <p>疑問をその日のうちに解消できる質問対応です。受講契約期間中（受講開始日から6ヶ月間）は何度でもご相談いただけます。期間満了後のご利用はできません（卒業後コミュニティにご登録の場合を除く）。</p>
       </div>
     </div>
     <p class="lead reveal d1" style="margin-top:32px;font-size:13px;">詳細は<a href="#tokushoho" style="color:var(--accent);text-decoration:underline;">特定商取引法に基づく表記</a>をご確認ください。</p>
@@ -933,6 +945,19 @@
       <span class="plan-banner-label">YOLOGUARD SCHOOL — 6ヶ月プログラム</span>
       <div class="price">770,000<small>円（税込）</small></div>
       <p class="price-sub">税抜700,000円＋消費税70,000円</p>
+      <ul class="price-breakdown">
+        <li>
+          <span class="pb-label">初期費用（お申込み時・一括）</span>
+          <span class="pb-val">440,000<small>円（税込）</small></span>
+          <span class="pb-sub">税抜400,000円＋消費税40,000円</span>
+        </li>
+        <li class="pb-plus">＋</li>
+        <li>
+          <span class="pb-label">ランニング費用（受講期間6ヶ月分）</span>
+          <span class="pb-val">330,000<small>円（税込）</small></span>
+          <span class="pb-sub">税抜300,000円＋消費税30,000円</span>
+        </li>
+      </ul>
       <div class="plan-facts">
         <span>受講期間：6ヶ月</span>
         <span>分割払い：最大6回</span>
@@ -1035,7 +1060,7 @@
         <tr><th>役務の種類</th><td>オンラインによる6か月間の経理・財務・AI活用等に関する教育サービス（動画コンテンツの配信・オンラインコミュニティの利用・質問対応・演習／ケーススタディ・AIツール活用指導）</td></tr>
         <tr><th>役務の提供時期</th><td>お申込みおよび受講料（分割払いは初回分）のご決済確認後、当社が別途お知らせする受講開始日より6か月間</td></tr>
         <tr><th>お申込み方法</th><td>無料個別相談（オンライン面談）にてサービス内容をご説明し、受講プランをご提案します。ご了承いただいた後、当社所定の受講契約書をご確認・ご記入いただき、電磁的方法（電子契約サービス）により受講契約書を締結・交付することで契約が成立します。契約成立後、当社は、契約内容を記載した契約書面（受講契約書）を交付します。</td></tr>
-        <tr><th>販売価格（受講料）</th><td>総額 770,000円（税込）（税抜700,000円＋消費税70,000円）</td></tr>
+        <tr><th>販売価格（受講料）</th><td>総額 770,000円（税込）（税抜700,000円＋消費税70,000円）<br>内訳：初期費用 440,000円（税込／税抜400,000円）＋ ランニング費用（受講期間6ヶ月分）330,000円（税込／税抜300,000円）</td></tr>
         <tr><th>受講料以外に必要な費用</th><td>通信費、パソコン・タブレット等の機器費用、インターネット接続環境の費用は受講者のご負担となります。クレジットカードの分割払いをご利用の場合の分割手数料は、各カード会社の定めによります。</td></tr>
         <tr><th>支払方法</th><td>クレジットカード決済（一括払い・分割払い）。決済代行会社：Stripe・ROBOT PAYMENT（サブスクペイ）。分割払いをご利用の場合の分割回数は最大６回まで。分割回数・各回の支払額は、お申込み時にご案内します。</td></tr>
         <tr><th>支払時期</th><td>一括払い：お申込み時（前払い）<br>分割払い：お申込み時に初回分、以降は各カード会社所定の期日（２分割・４分割・６分割）</td></tr>
@@ -1056,7 +1081,7 @@
           ・対応OS：iOS／iPadOS／Android（各最新版を推奨）　対応ブラウザ：Safari・Google Chrome等の最新版<br>
           ※電子契約（電子契約サービス）およびクレジットカード決済のリンクが利用でき、当社からのメールを受信できる環境。
         </td></tr>
-        <tr><th>チャット質問対応について</th><td>質問対応（チャットサポート）のご利用は、受講契約期間内（受講開始日から6か月間）に限ります。期間満了後は、任意で卒業後コミュニティ（下記）にご登録いただくことでご利用を継続いただけます。</td></tr>
+        <tr><th>チャット質問対応について</th><td>質問対応（チャットサポート）は、受講契約期間中（受講開始日から6か月間）は回数の制限なくご利用いただけます。ご利用は当該契約期間内に限ります。期間満了後は、任意で卒業後コミュニティ（下記）にご登録いただくことでご利用を継続いただけます。</td></tr>
         <tr><th>卒業後コミュニティ（任意・継続課金）</th><td>受講期間満了後、希望者は月額50,000円（税込）で利用できます。契約期間は1か月ごとの自動更新（期間の定めなし）になります。解約は、マイページ又はメール（info@yolo-s.co.jp）にて次回更新日の前日までにお申し出ください。解約の効力は当月の利用期間満了をもって生じ、翌期以降は更新・課金されません（当月分の日割り返金はありません）。</td></tr>
         <tr><th>お問い合わせ窓口</th><td>株式会社YOLO's カスタマーサポート／メール：info@yolo-s.co.jp／電話：080-9502-4957／受付時間：平日10:00〜18:00（土日祝・年末年始を除く）</td></tr>
         <tr><th>役務提供・成果に関する注意</th><td>本サービスは、知識・スキルを習得する機会および環境を提供するものであり、特定の資格取得、就職・転職・案件獲得、特定の収入・報酬その他の成果を保証するものではありません。</td></tr>
