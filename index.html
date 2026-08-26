@@ -538,18 +538,24 @@
   }
   .plan-banner .price small{font-size:0.34em;font-weight:700;margin-left:5px;color:var(--text);}
   .plan-banner .price-sub{margin-top:8px;font-size:11px;color:var(--sub);}
-  .price-breakdown{
-    list-style:none;margin:20px 0 0;padding:16px 14px;
-    border:1px solid var(--line);border-radius:12px;
+  .plan-option{
+    margin-top:28px;padding:16px 14px;
+    border:1px dashed var(--line);border-radius:12px;
     background:rgba(255,255,255,0.02);
-    display:flex;flex-direction:column;gap:10px;
+    text-align:left;
   }
-  .price-breakdown li{display:flex;flex-direction:column;gap:2px;}
-  .price-breakdown .pb-label{font-size:11px;letter-spacing:0.08em;color:var(--sub);}
-  .price-breakdown .pb-val{font-size:20px;font-weight:800;color:var(--text);font-variant-numeric:tabular-nums;line-height:1.2;}
-  .price-breakdown .pb-val small{font-size:0.6em;font-weight:700;margin-left:3px;}
-  .price-breakdown .pb-sub{font-size:10px;color:var(--sub);}
-  .price-breakdown .pb-plus{align-items:center;font-size:14px;color:var(--sub);}
+  .plan-option-label{
+    font-size:9px;letter-spacing:0.22em;text-transform:uppercase;color:var(--sub);
+    display:block;margin-bottom:8px;
+  }
+  .plan-option-title{font-size:12px;font-weight:700;color:var(--text);line-height:1.6;}
+  .plan-option-price{
+    margin-top:4px;font-size:16px;font-weight:800;color:var(--text);
+    font-variant-numeric:tabular-nums;line-height:1.2;
+  }
+  .plan-option-price small{font-size:0.62em;font-weight:700;margin-left:3px;}
+  .plan-option-sub{margin-top:2px;font-size:10px;color:var(--sub);}
+  .plan-option-desc{margin-top:8px;font-size:10.5px;color:var(--sub);line-height:1.85;}
   .plan-facts{
     display:flex;flex-wrap:wrap;justify-content:center;gap:8px;
     margin:22px 0 4px;
@@ -943,21 +949,8 @@
     <h2 class="reveal">料金</h2>
     <div class="plan-banner reveal">
       <span class="plan-banner-label">YOLOGUARD SCHOOL — 6ヶ月プログラム</span>
-      <div class="price">770,000<small>円（税込）</small></div>
-      <p class="price-sub">税抜700,000円＋消費税70,000円</p>
-      <ul class="price-breakdown">
-        <li>
-          <span class="pb-label">初期費用（お申込み時・一括）</span>
-          <span class="pb-val">440,000<small>円（税込）</small></span>
-          <span class="pb-sub">税抜400,000円＋消費税40,000円</span>
-        </li>
-        <li class="pb-plus">＋</li>
-        <li>
-          <span class="pb-label">ランニング費用（受講期間6ヶ月分）</span>
-          <span class="pb-val">330,000<small>円（税込）</small></span>
-          <span class="pb-sub">税抜300,000円＋消費税30,000円</span>
-        </li>
-      </ul>
+      <div class="price">440,000<small>円（税込）</small></div>
+      <p class="price-sub">税抜400,000円＋消費税40,000円／初期費用なし</p>
       <div class="plan-facts">
         <span>受講期間：6ヶ月</span>
         <span>分割払い：最大6回</span>
@@ -965,6 +958,13 @@
       </div>
       <div style="margin-top:36px;">
         <a href="#cta" class="cta-btn magnetic">無料相談会に参加する（LINE登録）</a>
+      </div>
+      <div class="plan-option">
+        <span class="plan-option-label">option</span>
+        <p class="plan-option-title">個別コンサルティング／ハンズオン支援（任意）</p>
+        <p class="plan-option-price">＋330,000<small>円（税込）</small></p>
+        <p class="plan-option-sub">税抜300,000円＋消費税30,000円</p>
+        <p class="plan-option-desc">上記44万円には、カリキュラム（全8編の動画講義・課題添削）、コミュニティ、実務ケース動画、チャット相談が含まれます。<br>ご自身の実務・案件に合わせて、個別コンサルティングやハンズオンでの細かな伴走支援をご希望される場合のみ、オプションとして追加いただけます。お申込みは任意で、受講に必須のものではありません。</p>
       </div>
       <p class="note">契約条件・クーリングオフ・中途解約等の詳細は<a href="#tokushoho" style="color:var(--accent);text-decoration:underline;">特定商取引法に基づく表記</a>をご確認ください。</p>
     </div>
@@ -1060,12 +1060,12 @@
         <tr><th>役務の種類</th><td>オンラインによる6か月間の経理・財務・AI活用等に関する教育サービス（動画コンテンツの配信・オンラインコミュニティの利用・質問対応・演習／ケーススタディ・AIツール活用指導）</td></tr>
         <tr><th>役務の提供時期</th><td>お申込みおよび受講料（分割払いは初回分）のご決済確認後、当社が別途お知らせする受講開始日より6か月間</td></tr>
         <tr><th>お申込み方法</th><td>無料個別相談（オンライン面談）にてサービス内容をご説明し、受講プランをご提案します。ご了承いただいた後、当社所定の受講契約書をご確認・ご記入いただき、電磁的方法（電子契約サービス）により受講契約書を締結・交付することで契約が成立します。契約成立後、当社は、契約内容を記載した契約書面（受講契約書）を交付します。</td></tr>
-        <tr><th>販売価格（受講料）</th><td>総額 770,000円（税込）（税抜700,000円＋消費税70,000円）<br>内訳：初期費用 440,000円（税込／税抜400,000円）＋ ランニング費用（受講期間6ヶ月分）330,000円（税込／税抜300,000円）</td></tr>
+        <tr><th>販売価格（受講料）</th><td>6ヶ月プログラム 440,000円（税込）（税抜400,000円＋消費税40,000円）。初期費用・入会金はいただきません。<br>【オプション（任意）】個別コンサルティング／ハンズオン支援をご希望の場合、別途 330,000円（税込）（税抜300,000円＋消費税30,000円）を申し受けます。オプションのお申込みは任意であり、受講に必須のものではありません。</td></tr>
         <tr><th>受講料以外に必要な費用</th><td>通信費、パソコン・タブレット等の機器費用、インターネット接続環境の費用は受講者のご負担となります。クレジットカードの分割払いをご利用の場合の分割手数料は、各カード会社の定めによります。</td></tr>
         <tr><th>支払方法</th><td>クレジットカード決済（一括払い・分割払い）。決済代行会社：Stripe・ROBOT PAYMENT（サブスクペイ）。分割払いをご利用の場合の分割回数は最大６回まで。分割回数・各回の支払額は、お申込み時にご案内します。</td></tr>
         <tr><th>支払時期</th><td>一括払い：お申込み時（前払い）<br>分割払い：お申込み時に初回分、以降は各カード会社所定の期日（２分割・４分割・６分割）</td></tr>
         <tr><th>クーリング・オフ</th><td>受講者は、契約書面（受講契約書）を受領した日（当社が郵送する場合は当該書面が到達した日、電磁的方法により提供する場合は受講者の使用する電子計算機のファイルに記録された日）から起算して8日間、書面または電磁的方法により、お申込みの撤回または契約の解除（クーリング・オフ）を行うことができます。この場合、当社は、お支払い済みの受講料の全額を、通知を受けた日から30日以内に、原則として決済に用いたクレジットカードへの返金処理により返金し、損害賠償・違約金は請求しません。当社がクーリング・オフに関する事項につき事実と異なることを告げ、または威迫により困惑させてクーリング・オフを妨げたときは、上記期間経過後もクーリング・オフを行うことができます。</td></tr>
-        <tr><th>中途解約について</th><td>クーリング・オフ期間経過後も、受講期間中はいつでも中途解約できます。<br>・役務提供開始日前の解約：解約手数料は金11,000円を上限とします。<br>・役務提供開始日後の解約：お支払い済みの受講料から、(1)提供済みの役務の対価（受講料総額770,000円に受講開始日から解約の効力発生日までの経過日数を乗じ、受講期間の総日数で除して得た額。1円未満切捨て）、および(2)解約手数料（金20,000円を上限）を差し引いた残額を返金します。返金方法：決済に用いたクレジットカードへの返金処理（困難な場合は当社指定の方法）。返金時期：解約の効力発生日から30日以内。詳細は受講契約書をご確認ください。</td></tr>
+        <tr><th>中途解約について</th><td>クーリング・オフ期間経過後も、受講期間中はいつでも中途解約できます。<br>・役務提供開始日前の解約：解約手数料は金11,000円を上限とします。<br>・役務提供開始日後の解約：お支払い済みの受講料から、(1)提供済みの役務の対価（受講料総額440,000円（オプションをお申込みの場合は当該オプション料金を加えた額）に受講開始日から解約の効力発生日までの経過日数を乗じ、受講期間の総日数で除して得た額。1円未満切捨て）、および(2)解約手数料（金20,000円を上限）を差し引いた残額を返金します。返金方法：決済に用いたクレジットカードへの返金処理（困難な場合は当社指定の方法）。返金時期：解約の効力発生日から30日以内。詳細は受講契約書をご確認ください。</td></tr>
         <tr><th>申込後・受講開始前のキャンセル</th><td>クーリング・オフ期間内のお申し出はクーリング・オフによります。期間経過後・受講開始前のキャンセルは、中途解約の定めに準じて精算します。</td></tr>
         <tr><th>お申込みの取消（当社都合）</th><td>本人確認不能その他やむを得ない事由により当社がお申込みをお受けできない場合、受領済みの受講料は全額返金します。</td></tr>
         <tr><th>返品について</th><td>本サービスは役務の提供であり、サービスの性質上、提供後の返品はお受けできません（上記クーリング・オフおよび中途解約の定めによります）。</td></tr>
